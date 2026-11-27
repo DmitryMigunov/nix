@@ -91,22 +91,24 @@ in {
     google-chrome
 
     # Development
+    (lua.withPackages (ps: [ps.cjson]))
     bun
+    cargo
     gnumake
     go
-    zlib
-    stdenv.cc.cc.lib
     libpulseaudio
-    (lua.withPackages (ps: [ps.cjson]))
     nixfmt
     nodejs
     perl
     perl5Packages.Carton
     python3
-    uv
-    rustc
-    cargo
+    ruby
     rust-analyzer
+    rustc
+    stdenv.cc.cc.lib
+    uv
+    vscode
+    zlib
 
     # Kubernetes
     kubectl
@@ -127,6 +129,7 @@ in {
 
     # Password manager
     enpass
+
   ];
 
   home.sessionVariables = {
