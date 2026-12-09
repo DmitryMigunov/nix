@@ -15,3 +15,13 @@
 [diff]
 	algorithm = histogram
 	indentHeuristic = true
+[gpg]
+    format = ssh
+[gpg "ssh"]
+    allowedSignersFile = ~/.config/git/allowed_signers
+[user]
+    name = "Dmitry Migunov"
+    email = "migunov.dmitrij@gmail.com"
+    signingkey = ~/.ssh/id_ed25519.pub
+[commit]
+    gpgsign = true
