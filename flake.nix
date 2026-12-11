@@ -35,6 +35,7 @@
 
           ./configuration.nix
           ./host.nix
+          ./services/openssh.nix
 
           home-manager.nixosModules.home-manager
           {
