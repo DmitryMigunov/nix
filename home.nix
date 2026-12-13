@@ -33,6 +33,7 @@ in {
   programs.firefox.enable = true;
 
   home.packages = with pkgs; [
+    openvpn
     pavucontrol
     pamixer
 
