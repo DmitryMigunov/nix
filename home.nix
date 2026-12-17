@@ -54,6 +54,8 @@ in {
     httpie
     jq
     libxml2
+    miller
+    openssl
     pnpm
     rclone
     ripgrep
@@ -65,7 +67,6 @@ in {
     tomlq
     tree
     wrangler
-    miller
     yq
 
     # Terminal
