@@ -81,14 +81,15 @@ in {
 
     sox
     # CLI utilities
-    git-credential-manager
     bat
     bc
+    claude-code
     croc
     dive
     eza
     fd
     gcc
+    git-credential-manager
     handlr-regex
     htop
     httpie
