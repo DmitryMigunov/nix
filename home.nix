@@ -28,7 +28,45 @@ in {
   home.username = "dmitry";
 
   programs.home-manager.enable = true;
-  programs.git.enable = true;
+
+  programs.git = {
+    enable = true;
+    package = pkgs.git;
+
+    settings = {
+      push.default = "current";
+      pull.rebase = true;
+
+      core.editor = "nvim";
+      init.defaultBranch = "master";
+
+      color.ui = true;
+      help.autocorrect = 1;
+      diff.algorithm = "histogram";
+      diff.indentHeuristic = true;
+
+      user = {
+        name = "Dmitry Migunov";
+        email = "migunov.dmitrij@gmail.com";
+      };
+
+      commit.gpgsign = true;
+
+      credential = {
+        helper = "manager";
+        credentialStore = "secretservice";
+        gitLabAuthModes = "browser";
+      };
+
+      gpg.ssh.allowedSignersFile = "~/.config/git/allowed_signers";
+    };
+
+    signing = {
+      format = "ssh";
+      key = "~/.ssh/id_ed25519.pub";
+    };
+  };
+
   programs.zsh.enable = true;
   programs.firefox.enable = true;
 
@@ -43,6 +81,7 @@ in {
 
     sox
     # CLI utilities
+    git-credential-manager
     bat
     bc
     croc
@@ -145,15 +184,32 @@ in {
     ])}";
   };
 
-  home.file.".config" = {
-    source = ./dotfiles/.config;
-    recursive = true;
-  };
+  home.file = lib.mkMerge [
+    # Automatically link all directories from dotfiles/.config
+    (lib.mapAttrs' (name: _: {
+      name = ".config/${name}";
+      value = {
+        source = ./dotfiles/.config + "/${name}";
+        recursive = true;
+      };
+    }) (
+      lib.filterAttrs (_: type: type == "directory")
+        (builtins.readDir ./dotfiles/.config)
+    ))
 
-  home.file."bin" = {
-    source = ./dotfiles/bin;
-    recursive = true;
-  };
+    {
+      # Git SSH allowed signers
+      ".config/git/allowed_signers".text = ''
+        migunov.dmitrij@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB8yLZEFk83Zbkg20/kq7e3aF2xip9HKIbMhXjpUQ92Q
+      '';
+
+      # Bin directory
+      "bin" = {
+        source = ./dotfiles/bin;
+        recursive = true;
+      };
+    }
+  ];
 
   home.sessionPath = [
     "${config.home.homeDirectory}/.opencode/bin"
