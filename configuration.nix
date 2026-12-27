@@ -9,7 +9,10 @@
     ./hardware-configuration.nix
   ];
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings = {
+    experimental-features = ["nix-command" "flakes"];
+    auto-optimise-store = true;
+  };
 
   programs.nix-ld.enable = true;
 
@@ -18,6 +21,12 @@
   boot.loader.systemd-boot.configurationLimit = 10;
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # Keep late-starting services (docker, network-online.target, ...) from
+  # printing systemd status lines over the greetd/tuigreet login screen.
+  boot.consoleLogLevel = 3;
+  boot.kernelParams = ["quiet" "udev.log_priority=3"];
+  systemd.settings.Manager.ShowStatus = "no";
 
   nix.gc = {
     automatic = true;
@@ -43,7 +52,6 @@
     git
     gparted-full
     wl-clipboard
-    docker
   ];
 
   virtualisation.docker = {
