@@ -71,7 +71,6 @@ in {
   programs.firefox.enable = true;
 
   home.packages = with pkgs; [
-    openvpn
     pavucontrol
     pamixer
 
@@ -171,8 +170,7 @@ in {
 
     # Password manager
     enpass
-
-  ];
+  ] ++ lib.optionals (hostName == "citadele") [openvpn];
 
   home.sessionVariables = {
     TFENV_CONFIG_DIR = "$HOME/.tfenv";
