@@ -162,7 +162,7 @@ in {
     gdk
 
     # IDE
-    jetbrains.idea
+    intellij-idea
 
     # Communication
     slack
